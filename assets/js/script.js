@@ -45,6 +45,58 @@ window.addEventListener('scroll', () => {
     }
 });
 
+// Resume nav link -> scroll to hero's Download Resume button, stay highlighted
+const resumeNavLink = document.getElementById('resumeNavLink');
+const heroResumeBtn = document.getElementById('hero-resume-btn');
+
+let resumeLocked = false;   // Resume should stay highlighted
+let autoScrolling = false;  // our own smooth scroll is in progress
+let scrollTimer;
+
+function setResumeActive() {
+    document.querySelectorAll('#navbar .nav-link').forEach(link => {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
+    });
+    resumeNavLink.classList.add('active');
+    resumeNavLink.setAttribute('aria-current', 'page');
+}
+
+if (resumeNavLink && heroResumeBtn) {
+    resumeNavLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        resumeLocked = true;
+        autoScrolling = true;
+        setResumeActive();
+
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => { autoScrolling = false; }, 1500);
+
+        // small delay so the mobile offcanvas finishes closing first
+        setTimeout(() => {
+            heroResumeBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            heroResumeBtn.classList.remove('resume-highlight');
+            void heroResumeBtn.offsetWidth; // restart animation on repeat clicks
+            heroResumeBtn.classList.add('resume-highlight');
+        }, 300);
+    });
+
+    // Runs every time scrollspy changes the active link
+    document.addEventListener('activate.bs.scrollspy', (e) => {
+        if (!resumeLocked) return;
+
+        const target = e.relatedTarget && e.relatedTarget.getAttribute('href');
+
+        // While we scroll up (or while still on the hero), keep Resume highlighted
+        if (autoScrolling || target === '#hero') {
+            setResumeActive();
+        } else {
+            // User scrolled to another section, so let scrollspy take over again
+            resumeLocked = false;
+        }
+    });
+}
+
 
 //jumping to top function
 function scrollToTop(){
