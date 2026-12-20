@@ -3,7 +3,7 @@
 > **Live Demo:** [PortFolio-Link](https://github.com/PRG14112000/PortFolio)  
 > ⭐ **Star this repository** if you like the design!
 
-![Portfolio Preview](https://your-portfolio-site.com/assets/images/portfolio-preview.webp)
+![Portfolio Preview](https://github.com/PRG14112000/PortFolio/blob/main/assets/images/portfolio-preview.webp)
 
 Hi, I’m **Pratik Gupta**, a passionate **Java Developer**, **Backend Engineer**, and **FullStack Developer** from India.  
 This portfolio website is built using **HTML, CSS, Bootstrap, and JavaScript**, designed for performance, elegance, and responsiveness.

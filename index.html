@@ -356,9 +356,21 @@
         <!-- <div class="row justify-content-center" data-aos="fade-down" data-aos-delay="200"> -->
         <div class="row justify-content-center" data-aos="fade-down" data-aos-delay="200">
             <!-- About Portrait -->
-            <div class="col-lg-5 about-portrait">
+            <!-- <div class="col-lg-5 about-portrait">
                 <img src="assets/images/right_pointing.webp" class="img-fluid pic" alt="Pratik Gupta - Java Developer">
-            </div>
+            </div> -->
+            <picture>
+                <!-- Mobile and tablet: downward arrow -->
+                <source
+                    media="(max-width: 991.98px)"
+                    srcset="assets/images/down_pointing.webp">
+
+                <!-- Desktop: rightward arrow -->
+                <img
+                    src="assets/images/right_pointing.webp"
+                    class="img-fluid pic"
+                    alt="About section illustration">
+            </picture>
 
             <!-- About Text -->
             <div class="col-lg-7">

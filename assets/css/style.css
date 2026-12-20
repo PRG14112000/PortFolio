@@ -601,6 +601,13 @@ a:hover{
     align-items: center;
 }
 
+.about-portrait picture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
 /* Border Behind the image  */
 
 /* .about-portrait::before {
